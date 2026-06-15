@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
   <title>clickity click clack</title>
 
 <style>
 
   body {
     background-color: gray;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
   }
   button {
-    width: 100px;
-    height: 100px;
+    width: clamp(80px,15vw, 120px);
+    height: clamp(80px, 15vw, 120px);
     background-color: #A91B0D;
     border: 3px solid #240C09;
     position: absolute;
