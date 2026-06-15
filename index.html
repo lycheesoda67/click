@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>clickity click clack</title>
+
+<style>
+
+  body {
+    background-color: gray;
+  }
+  button {
+    width: 100px;
+    height: 100px;
+    background-color: #A91B0D;
+    border: 3px solid #240C09;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    transforn: translate(-50%, -50%)
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  h1 {
+    position: fixed;
+    top: 10px;
+    left: 47%;
+    background-color: gray;
+    padding: 10px;
+    border-radius: 10px;
+    z-index: 1000;
+  }
+</style>
+
+</head>
+
+<body>
+
+<button id="btn" onclick="addClick()">click me</button>
+
+<h1>Clicks: <span id="count">0</span></h1>
+
+<script>
+let clicks = 0;
+
+function addClick() {
+    clicks++;
+    document.getElementById("count").textContent = clicks;
+
+    if (clicks % 5 === 0) {
+        moveButton();
+    }
+}
+
+function moveButton() {
+    let maxX = window.innerWidth - 100;
+    let maxY = window.innerHeight - 200;
+
+    let randomX = Math.random() * maxX;
+    let randomY = Math.random() * maxY;
+
+    document.getElementById("btn").style.left = randomX + "px";
+    document.getElementById("btn").style.top = randomY + "px";
+}
+</script>
+
+</body>
+</html>
